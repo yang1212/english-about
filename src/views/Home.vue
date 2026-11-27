@@ -27,7 +27,7 @@
               <span class="welcome-site-name">不和乔治玩的佩奇</span>
             </a>
             <a
-              href="https://yangfu.asia/"
+              href="https://yangfu.goodgoodstudy.win/"
               class="welcome-nav-link welcome-nav-main"
               target="_blank"
               rel="noopener noreferrer"
