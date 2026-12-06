@@ -12,7 +12,7 @@ import SentencesList from '../views/SentencesList.vue'
 
 Vue.use(Router)
 
-export default new Router({
+const router = new Router({
   mode: 'history',
   routes: [
     {
@@ -71,3 +71,13 @@ export default new Router({
     },
   ]
 })
+
+router.afterEach((to) => {
+  if (typeof window.gtag === 'function') {
+    window.gtag('config', 'G-NDZPQ0C50T', {
+      page_path: to.fullPath
+    })
+  }
+})
+
+export default router

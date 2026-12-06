@@ -7,7 +7,7 @@
         <h2>不和乔治玩的佩奇</h2>
       </a>
       <!-- 右侧：回到主站入口 -->
-      <a href="https://yangfu.asia/" class="nav-link main-site-link" target="_blank" rel="noopener">
+      <a href="https://yangfu.goodgoodstudy.win/" class="nav-link main-site-link" target="_blank" rel="noopener">
         主站<i class="external-icon"></i>
       </a>
     </div>
