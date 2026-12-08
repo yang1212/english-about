@@ -9,6 +9,7 @@ import FileViewer from '../views/FileViewer.vue'
 import ImgPrint from '../views/ImgPrint.vue'
 import Vedio from '../views/Vedio.vue'
 import SentencesList from '../views/SentencesList.vue'
+import Sites from '../views/Sites.vue'
 
 Vue.use(Router)
 
@@ -19,6 +20,11 @@ const router = new Router({
       path: '/',
       name: 'Home',
       component: HomePage
+    },
+    {
+      path: '/sites',
+      name: 'Sites',
+      component: Sites
     },
     // 视频合集
     {

@@ -77,15 +77,10 @@
             <h1 class="welcome-title">
               <span class="welcome-emoji">🌴</span>
               <span class="welcome-title-text">
-                <span class="welcome-title-shimmer">错着错着就对了~</span>
+                <span class="welcome-title-shimmer">游着游着就会了</span>
               </span>
             </h1>
           </div>
-          <p class="welcome-desc">
-            <span class="welcome-desc-line">在错误里慢慢游</span>
-            <span class="welcome-desc-dot">·</span>
-            <span class="welcome-desc-line">游着游着就会了</span>
-          </p>
           <div class="welcome-fish-stream" aria-hidden="true">
             <span class="fish-trail"></span>
             <span class="fish-item fish-item--glow">𓆝</span>
@@ -112,63 +107,8 @@
 
       <div class="page-container content-body">
 
-        <!-- 精选专区 -->
-        <section id="premium-content" class="section-block">
-          <div class="premium-card">
-            <div class="premium-glow" aria-hidden="true"></div>
-            <div class="premium-header">
-              <div class="premium-header-left">
-                <span class="section-label">
-                  <i class="fas fa-star"></i> Featured
-                </span>
-                <h2 class="section-title">
-                  <router-link to="/vedio" class="title-link">整理大合集</router-link>
-                </h2>
-              </div>
-            </div>
-
-            <ul class="feature-list">
-              <li v-for="item in premiumSection.includes" :key="item">
-                <span class="feature-check"><i class="fas fa-check"></i></span>
-                <span>{{ item }}</span>
-              </li>
-            </ul>
-
-            <div class="drive-box">
-              <div class="drive-box-icon">
-                <i class="fas fa-cloud-download-alt"></i>
-              </div>
-              <div class="drive-box-body">
-                <p class="drive-box-label">百度网盘</p>
-                <a
-                  :href="premiumSection.driveLink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="drive-box-link"
-                >
-                  {{ premiumSection.driveLink }}
-                </a>
-                <p class="drive-box-tip">请复制保存链接，避免失效后找不到资源</p>
-              </div>
-            </div>
-
-            <router-link to="/vedio" class="section-more">
-              查看大合集详细描述
-              <i class="fas fa-arrow-right"></i>
-            </router-link>
-          </div>
-        </section>
-
         <!-- 分类导航 -->
-        <section id="categories" class="section-block">
-          <div class="section-intro">
-            <span class="section-label section-label--center">
-              <i class="fas fa-compass"></i> Explore
-            </span>
-            <h2 class="section-heading">学习资源</h2>
-            <p class="section-sub">按兴趣选一条鱼线，游向你想去的地方</p>
-          </div>
-
+        <section id="categories" class="section-block section-block--tight">
           <div
             v-for="(group, gi) in categoryGroups"
             :key="group.id"
@@ -185,13 +125,40 @@
               <span class="group-line" aria-hidden="true"></span>
             </div>
 
-            <div class="category-grid">
+            <div
+              class="category-grid"
+              :class="{ 'category-grid--3': group.id === 'learning' }"
+            >
+              <router-link
+                v-if="group.id === 'learning'"
+                id="premium-content"
+                to="/vedio"
+                class="category-card"
+                :style="{ '--card-delay': gi * 3 * 0.08 + 's' }"
+              >
+                <article class="category-card-inner">
+                  <div class="card-top">
+                    <span class="card-top-left">
+                      <span class="card-icon card-icon--featured" aria-hidden="true">
+                        <i class="fas fa-star"></i>
+                      </span>
+                      <span class="card-badge">Featured</span>
+                    </span>
+                    <span class="card-arrow"><i class="fas fa-arrow-right"></i></span>
+                  </div>
+                  <h4 class="card-title">整理大合集</h4>
+                  <ul class="card-points">
+                    <li v-for="item in premiumSection.includes" :key="item">{{ item }}</li>
+                  </ul>
+                </article>
+              </router-link>
+
               <router-link
                 v-for="(card, ci) in getCardsForGroup(group)"
                 :key="card.category.id"
                 :to="card.to"
                 class="category-card"
-                :style="{ '--card-delay': (gi * 3 + ci) * 0.08 + 's' }"
+                :style="{ '--card-delay': (gi * 3 + ci + (group.id === 'learning' ? 1 : 0)) * 0.08 + 's' }"
               >
                 <article class="category-card-inner">
                   <div class="card-top">
@@ -245,8 +212,8 @@
         <p class="footer-quote">少年驰骋的风，比黄金还贵。</p>
         <nav class="footer-links">
           <a href="/">首页</a>
-          <a href="#categories">学习资源</a>
-          <a href="#premium-content">精选专区</a>
+          <a href="#categories">学习资料</a>
+          <router-link to="/sites">Sites</router-link>
         </nav>
         <p class="footer-copy">&copy; {{ new Date().getFullYear() }} English Hub</p>
       </div>
@@ -260,13 +227,11 @@ export default {
   data() {
     return {
       premiumSection: {
-        description: '首页新增内容栏目，包含视频资源、文档资源等合集',
         includes: [
           '400+ 节视频，持续更新中',
           '视频配套的文档资料，持续更新中',
           '高频口语表达与例句合集'
-        ],
-        driveLink: 'https://pan.baidu.com/s/1-woVztzhokYjHBGPZQfCzA?pwd=MQIs'
+        ]
       },
       visitStartTime: null,
       timer: null,
@@ -418,11 +383,19 @@ export default {
     },
     getCardsForGroup(group) {
       if (group.id === 'learning') {
-        const routes = ['/Sheldon', '/imgPrint', '/category/myVedio2']
-        return [1, 2, 3].map((index, i) => ({
-          category: group.categories[index],
-          to: routes[i]
-        }))
+        const routeById = {
+          vedio: '/vedio',
+          myVedio: '/Sheldon',
+          rendering: '/sentencesList/',
+          source2: '/imgPrint',
+          myVedio2: '/category/myVedio2'
+        }
+        return group.categories
+          .filter(category => category.id !== 'vedio')
+          .map(category => ({
+            category,
+            to: routeById[category.id] || '/'
+          }))
       }
       if (group.id === 'pronunciation') {
         return group.categories.map(category => ({
@@ -969,11 +942,15 @@ export default {
 
 /* ── Content ── */
 .content-body {
-  padding: 1rem 0 3rem;
+  padding: 1rem 0 4.5rem;
+}
+
+.section-block--tight {
+  margin-bottom: 2.75rem;
 }
 
 .page-container {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 0.8rem;
 }
@@ -982,13 +959,9 @@ export default {
   margin-bottom: 3rem;
 }
 
-.section-block:last-child {
-  margin-bottom: 0;
-}
-
 .section-intro {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
 }
 
 .section-label {
@@ -1223,11 +1196,6 @@ export default {
   box-shadow: 0 2px 8px rgba(145, 84, 207, 0.15);
 }
 
-.category-group--learning .group-icon-wrap {
-  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
-  color: #2563eb;
-}
-
 .category-group--sentence .group-icon-wrap {
   background: linear-gradient(135deg, #fce7f3, #fbcfe8);
   color: #db2777;
@@ -1250,6 +1218,53 @@ export default {
   gap: 1.25rem;
 }
 
+.category-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card-top-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.card-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a78bfa;
+}
+
+.card-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.card-points li {
+  position: relative;
+  padding-left: 0.85rem;
+}
+
+.card-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: var(--purple-light);
+}
+
 .category-card {
   text-decoration: none;
   color: inherit;
@@ -1267,8 +1282,8 @@ export default {
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  box-shadow: 0 2px 10px rgba(30, 27, 75, 0.05);
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s, border-color 0.35s;
   overflow: hidden;
 }
@@ -1279,7 +1294,7 @@ export default {
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, transparent 40%, rgba(145, 84, 207, 0.3) 100%);
+  background: linear-gradient(135deg, transparent 40%, rgba(145, 84, 207, 0.22) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -1288,9 +1303,9 @@ export default {
 }
 
 .category-card:hover .category-card-inner {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(145, 84, 207, 0.12);
-  border-color: rgba(145, 84, 207, 0.2);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(145, 84, 207, 0.1);
+  border-color: rgba(145, 84, 207, 0.18);
 }
 
 .category-card:hover .category-card-inner::before {
@@ -1312,16 +1327,15 @@ export default {
   align-items: center;
   justify-content: center;
   font-size: 1rem;
-  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
-  color: var(--text-primary);
-  transition: transform 0.35s, background 0.35s, color 0.35s, box-shadow 0.35s;
+  background: linear-gradient(145deg, #a366d6, #9154cf);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(145, 84, 207, 0.28);
+  transition: transform 0.35s, box-shadow 0.35s;
 }
 
 .category-card:hover .card-icon {
-  background: linear-gradient(135deg, var(--purple-light), var(--purple));
-  color: #fff;
-  transform: scale(1.08) rotate(-3deg);
-  box-shadow: 0 6px 16px rgba(145, 84, 207, 0.35);
+  transform: scale(1.04);
+  box-shadow: 0 6px 16px rgba(145, 84, 207, 0.34);
 }
 
 .card-arrow {
@@ -1332,18 +1346,17 @@ export default {
   align-items: center;
   justify-content: center;
   font-size: 0.65rem;
-  color: var(--text-secondary);
   background: #f1f5f9;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.3s, transform 0.3s, background 0.3s, color 0.3s;
+  color: #94a3b8;
+  opacity: 1;
+  transform: translateX(0);
+  transition: transform 0.3s, background 0.3s, color 0.3s;
 }
 
 .category-card:hover .card-arrow {
-  opacity: 1;
-  transform: translateX(0);
   background: var(--purple);
   color: #fff;
+  transform: translateX(2px);
 }
 
 .card-title {
@@ -1457,7 +1470,7 @@ export default {
 
 .footer-inner {
   position: relative;
-  text-align: center;
+  text-align: left;
 }
 
 .footer-brand {
@@ -1492,7 +1505,7 @@ export default {
 
 .footer-links {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1.5rem;
@@ -1683,13 +1696,15 @@ export default {
     gap: 0.75rem;
   }
 
-  .category-grid {
+  .category-grid,
+  .category-grid--3 {
     grid-template-columns: 1fr;
   }
+}
 
-  .card-arrow {
-    opacity: 1;
-    transform: none;
+@media (max-width: 1024px) {
+  .category-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

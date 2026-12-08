@@ -23,8 +23,8 @@ export default {
       categoryGroups: [
         {
           id: 'learning',
-          name: '听力素材',
-          icon: 'fas fa-headphones-alt',
+          name: '学习资料',
+          icon: 'fas fa-book-reader',
           isOpen: false,
           categories: [
             {
@@ -40,6 +40,12 @@ export default {
               icon: 'fas fa-file-alt'
             },
             {
+              id: 'rendering',
+              name: '造句翻译',
+              description: '以“时态、句型、高频词”为核心，构造并整理数百条英语例句',
+              icon: 'fas fa-language'
+            },
+            {
               id: 'source2',
               name: '打印文档',
               description: '已打印文档的记录',
@@ -50,20 +56,6 @@ export default {
               name: '其他文本整理',
               description: '小红书账号-Sahra每日学英语',
               icon: 'fas fa-align-left'
-            }
-          ]
-        },
-        {
-          id: 'sentence',
-          name: '高频造句集',
-          icon: 'fas fa-pencil-alt',
-          isOpen: false,
-          categories: [
-            {
-              id: 'rendering',
-              name: '造句翻译',
-              description: '以“时态、句型、高频词”为核心，构造并整理数百条英语例句',
-              icon: 'fas fa-language'
             }
           ]
         },
