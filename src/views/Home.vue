@@ -24,15 +24,17 @@
           <div class="page-container welcome-header-inner">
             <a href="/" class="welcome-nav-link welcome-nav-home">
               <img src="@/assets/logo.png" alt="Logo" class="welcome-logo" />
-              <span class="welcome-site-name">不和乔治玩的佩奇</span>
+                                          <span class="welcome-site-name">Ꮆooᗪ Ꮆooᗪ Ꮥtudꪗ</span>
             </a>
             <a
               href="https://yangfu.goodgoodstudy.win/"
               class="welcome-nav-link welcome-nav-main"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="主站"
+              title="主站"
             >
-              主站<i class="welcome-nav-external" aria-hidden="true"></i>
+              <i class="welcome-nav-external" aria-hidden="true"></i>
             </a>
           </div>
         </header>
@@ -89,14 +91,6 @@
             <span class="fish-item">𓆝</span>
             <span class="fish-trail fish-trail--end"></span>
           </div>
-          <a href="#categories" class="welcome-btn">
-            <span class="welcome-btn-bg" aria-hidden="true"></span>
-            <span class="welcome-btn-inner">
-              <span class="welcome-btn-fish">𓆝</span>
-              <span class="welcome-btn-text">开始探索</span>
-              <span class="welcome-btn-arrow"><i class="fas fa-chevron-right"></i></span>
-            </span>
-          </a>
         </div>
         <div class="welcome-wave" aria-hidden="true">
           <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
@@ -555,7 +549,6 @@ export default {
 
 .welcome-nav-external::before {
   content: '↗';
-  margin-left: 0.15rem;
 }
 
 .welcome-inner {
@@ -832,7 +825,7 @@ export default {
   align-items: center;
   justify-content: center;
   gap: 0.85rem;
-  margin: 0 0 1.5rem;
+  margin: 1.75rem 0 0;
   font-size: clamp(1.6rem, 4vw, 2.8rem);
   line-height: 1;
   animation: welcomeFadeUp 0.7s ease-out 0.18s both;

@@ -4,11 +4,11 @@
       <!-- 左侧：首页入口 -->
       <a href="/" class="nav-link home-link">
         <img src="@/assets/logo.png" alt="Logo" class="logo-img"/>
-        <h2>不和乔治玩的佩奇</h2>
+        <h2>Ꮆooᗪ Ꮆooᗪ Ꮥtudꪗ</h2>
       </a>
       <!-- 右侧：回到主站入口 -->
-      <a href="https://yangfu.goodgoodstudy.win/" class="nav-link main-site-link" target="_blank" rel="noopener">
-        主站<i class="external-icon"></i>
+      <a href="https://yangfu.goodgoodstudy.win/" class="nav-link main-site-link" target="_blank" rel="noopener" aria-label="主站" title="主站">
+        <i class="external-icon" aria-hidden="true"></i>
       </a>
     </div>
   </nav>
